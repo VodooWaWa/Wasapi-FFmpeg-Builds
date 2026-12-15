@@ -75,7 +75,7 @@ jobs:
   release:
     name: Publish Release
     needs: build
-    if: ${{ github.event.inputs.doRelease }}
+    if: ${{ github.event.inputs.doRelease == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Download all artifacts
@@ -93,7 +93,7 @@ jobs:
   cleanup:
     name: Cleanup old artifacts
     needs: release
-    if: ${{ github.event.inputs.doRelease }}
+    if: ${{ github.event.inputs.doRelease == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       actions: write
